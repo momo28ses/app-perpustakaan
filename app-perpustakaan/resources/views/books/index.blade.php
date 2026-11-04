@@ -6,6 +6,12 @@
 @section('content')
     <h1>Daftar Buku</h1>
 
+    @if (session('success'))
+        <div style="padding: 10px; background-color: #d1fae5; color: #065f46; margin-bottom: 15px; border-radius: 4px;">
+            {{ session('success') }}
+        </div>
+    @endif
+
     <p><a href="{{ route('books.create') }}" class="btn">+ Tambah Buku</a></p>
 
     <table>
@@ -24,19 +30,19 @@
         <tbody>
             @forelse ($books as $book)
                 <tr>
-                    <td>{{ $book['id'] }}</td>
-                    <td>{{ $book['judul'] }}</td>
-                    <td>{{ $book['penulis'] }}</td>
-                    <td>{{ $book['penerbit'] }}</td>
-                    <td>{{ $book['tahun_terbit'] }}</td>
-                    <td>{{ $book['stok'] }}</td>
-                    <td>{{ $book['kategori'] }}</td>
+                    <td>{{ $book->id }}</td>
+                    <td>{{ $book->judul }}</td>
+                    <td>{{ $book->penulis }}</td>
+                    <td>{{ $book->penerbit }}</td>
+                    <td>{{ $book->tahun_terbit }}</td>
+                    <td>{{ $book->stok }}</td>
+                    <td>{{ $book->category->nama_kategori ?? '-' }}</td>
                     <td>
-                        <a href="{{ route('books.show', $book['id']) }}">Detail</a>
+                        <a href="{{ route('books.show', $book->id) }}">Detail</a>
                         |
-                        <a href="{{ route('books.edit', $book['id']) }}">Edit</a>
+                        <a href="{{ route('books.edit', $book->id) }}">Edit</a>
                         |
-                        <form class="inline" action="{{ route('books.destroy', $book['id']) }}" method="POST">
+                        <form class="inline" action="{{ route('books.destroy', $book->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus buku ini?');">
                             @csrf
                             @method('DELETE')
                             <button type="submit">Hapus</button>
@@ -51,5 +57,7 @@
         </tbody>
     </table>
 
-    <p><em>Catatan: data di atas masih data dummy (array statis di Controller), belum dari database. Migration &amp; Model Eloquent baru dibuat di Pertemuan 5.</em></p>
-@endsection 
+    <div style="margin-top: 15px;">
+        {{ $books->links() }}
+    </div>
+@endsection
